@@ -1,266 +1,503 @@
-<!doctype html>
+<!doctype html> 
 <html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pastel Chabela – Recetas para el alma</title>
-  <meta name="description" content="Pastel Chabela: tiempos, porciones, ingredientes, utensilios, preparación y sugerencias." />
-  <style>
-    :root{
-      --bg: #fff;
-      --ink: #222;
-      --muted: #6b7280;
-      --brand: #b76ad6;
-      --accent: #f3e8ff;
-      --card: #fafafa;
-      --border: #e5e7eb;
-      --radius: 14px;
-      --shadow: 0 10px 25px rgba(0,0,0,.06);
-    }
-    *{ box-sizing: border-box; }
-    html,body{ height:100%; }
-    body{
-      margin:0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 10% 10%, #ffe6f2 0%, transparent 40%),
-        radial-gradient(circle at 90% 10%, #e8f0ff 0%, transparent 35%),
-        radial-gradient(circle at 50% 120%, #f3e8ff 0%, transparent 40%),
-        var(--bg);
-      line-height:1.6;
-    }
-    .page-header, .page-footer{
-      text-align:center;
-      padding:20px 16px;
-    }
-    .brand{
-      margin:0;
-      font-weight:800;
-      letter-spacing:.4px;
-      color:#7b2cbf;
-    }
-    .container{
-      width:min(1100px, 92vw);
-      margin-inline:auto;
-      background: var(--card);
-      border:1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: clamp(18px, 2.5vw, 28px);
-    }
-    .recipe-header{
-      display:grid;
-      grid-template-columns: 1.3fr .9fr;
-      gap: clamp(16px, 3vw, 28px);
-      align-items: start;
-      background: linear-gradient(180deg, var(--accent), transparent 60%);
-      border-radius: calc(var(--radius) - 2px);
-      padding: clamp(12px, 1.8vw, 20px);
-      border:1px solid var(--border);
-    }
-    .title-block h2{
-      margin:.2rem 0 .4rem;
-      font-size: clamp(1.4rem, 2.6vw, 2rem);
-    }
-    .muted{ color: var(--muted); }
-    .meta{
-      display:flex;
-      flex-wrap: wrap;
-      gap:12px 18px;
-      margin-top:12px;
-    }
-    .meta-item{
-      background:#fff;
-      border:1px dashed #d1d5db;
-      padding:10px 12px;
-      border-radius:10px;
-      min-width: 180px;
-    }
-    .meta-label{ display:block; font-size:.78rem; color:var(--muted); }
-    .meta-value{ font-weight:700; }
-    figure.photo{ margin:0; justify-self:end; text-align:center; }
-    figure.photo img{
-      width:min(360px, 100%);
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      border-radius:12px;
-      border:1px solid var(--border);
-      box-shadow: var(--shadow);
-      background:#fff;
-    }
-    .panel{
-      margin-top: 22px;
-      background:#fff;
-      border:1px solid var(--border);
-      border-radius:12px;
-      padding:18px;
-    }
-    .panel h3{
-      margin:0 0 12px;
-      border-left:6px solid var(--brand);
-      padding-left:10px;
-      font-size: clamp(1rem, 2.2vw, 1.25rem);
-    }
-    ul, ol{ margin:0; padding-left: 1.2rem; }
-    .cols-2{ columns: 2; column-gap: 28px; }
-    .cols-2 li{ break-inside: avoid; padding-left: .2rem; }
-    .section-subtitle{
-      margin: 6px 0 8px;
-      font-weight:600; color:#4b5563;
-    }
-    @media (max-width: 860px){
-      .recipe-header{ grid-template-columns: 1fr; }
-      figure.photo{ justify-self:start; }
-      .cols-2{ columns:1; }
-    }
-    .page-footer{ color: var(--muted); padding:28px 16px 40px; }
-  </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Pastel Chabela – Recetas para el alma</title>
+
+<style>
+:root{
+  /* MODO CLARO */
+  --bg:#fffaf5;
+  --ink:#3e2c23;
+  --brand:#9a3412;
+  --accent:#f59e0b;
+  --card:#ffffff;
+  --border:#f1e5d9;
+  --shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.dark{
+  /* MODO OSCURO */
+  --bg:#0f0f0f;
+  --ink:#ffffff;
+  --brand:#f59e0b;
+  --accent:#fbbf24;
+  --card:#1c1c1c;
+  --border:#2a2a2a;
+  --shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* BASE */
+body{
+  margin:0;
+  font-family:'Segoe UI', Arial, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  transition:0.4s;
+}
+
+/* HERO */
+header{
+  height:70vh;
+  background:url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092") center/cover;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+header::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+  transition:0.4s;
+  z-index:1;
+}
+
+/* overlay claro */
+body:not(.dark) header::before{
+  background:rgba(255,255,255,0.5);
+}
+
+/* contenido visible */
+header h1, header button{
+  position:relative;
+  z-index:2;
+}
+
+header h1{
+  font-size:3rem;
+  color:white;
+}
+
+/* texto oscuro en modo claro */
+body:not(.dark) header h1{
+  color:#3e2c23;
+}
+
+/* BOTONES */
+button{
+  background:var(--brand);
+  color:var(--bg);
+  border:none;
+  padding:12px 18px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background:var(--accent);
+}
+
+/* INPUT */
+input{
+  padding:12px;
+  width:260px;
+  border-radius:30px;
+  border:none;
+  outline:none;
+}
+
+/* CONTENEDOR */
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:30px 20px;
+}
+
+/* TARJETAS */
+.panel,
+.card-api,
+.meta-item{
+  background:var(--card);
+  color:var(--ink);
+  border-radius:20px;
+  padding:20px;
+  margin-top:20px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
+}
+
+/* TITULOS */
+h2,h3{
+  color:var(--accent);
+}
+
+/* HEADER RECETA */
+.recipe-header{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+}
+
+.recipe-header img{
+  width:100%;
+  border-radius:20px;
+}
+
+/* META */
+.meta{
+  display:flex;
+  gap:15px;
+  margin-top:15px;
+}
+
+.meta-item{
+  text-align:center;
+}
+
+/* GRID API */
+#resultado-api{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+/* CARDS API */
+.card-api{
+  transition:0.3s;
+}
+
+.card-api:hover{
+  transform:translateY(-8px);
+}
+
+.card-api img{
+  width:100%;
+  border-radius:12px;
+}
+
+/* VIDEO */
+.video{
+  margin-top:15px;
+  border-radius:15px;
+  overflow:hidden;
+}
+
+/* LISTAS */
+ul{
+  padding-left:20px;
+}
+
+.section-subtitle{
+  margin-top:15px;
+  font-weight:bold;
+  color:var(--accent);
+}
+.cols-2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
+}
+
+
+
+form label{
+  font-weight:bold;
+}
+
+select, textarea{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  margin-top:5px;
+}
+
+
+
+</style>
+
+
+
 </head>
+
 <body>
-  <header class="page-header">
-    <h1 class="brand">Recetas para el alma</h1>
-  </header>
 
-  <main class="container" role="main">
-    <!-- Encabezado de la receta -->
-    <section class="recipe-header" aria-labelledby="recipe-title">
-      <div class="title-block">
-        <h2 id="recipe-title">Pastel Chabela</h2>
-        <p class="muted">
-          Delicioso y medianamente elaborado, este pastel es el ideal para calmar la tristeza intensa del corazón en cada bocado.
-        </p>
-        <div class="meta" role="list">
-          <div class="meta-item" aria-label="Tiempo de preparación" role="listitem">
-            <span class="meta-label">Tiempo de preparación</span>
-            <span class="meta-value">25 minutos</span>
-          </div>
-          <div class="meta-item" aria-label="Tiempo de cocción" role="listitem">
-            <span class="meta-label">Tiempo de cocción</span>
-            <span class="meta-value">30 minutos</span>
-          </div>
-          <div class="meta-item" aria-label="Porciones" role="listitem">
-            <span class="meta-label">Porciones</span>
-            <span class="meta-value">15</span>
-          </div>
-        </div>
+<header>
+  <div>
+    <h1>Recetas para el alma</h1>
+    <button onclick="cambiarTema()">🌙 Cambiar tema</button>
+  </div>
+</header>
+
+<!-- BUSCADOR -->
+<div style="text-align:center; margin-top:20px;">
+  <input id="busqueda" placeholder="Buscar receta...">
+  <button onclick="buscarReceta()">Buscar</button>
+</div>
+
+<main class="container">
+
+<section class="recipe-header">
+  <div>
+    <h2>Pastel Chabela</h2>
+    <p>
+      Delicioso y medianamente elaborado, este pastel es el ideal para calmar la tristeza intensa del corazón en cada bocado.
+    </p>
+
+    <div class="meta">
+      <div class="meta-item">⏱ 25 min</div>
+      <div class="meta-item">🔥 30 min</div>
+      <div class="meta-item">🍽 15</div>
+    </div>
+  </div>
+
+  <img src="Pastel.png">
+</section>
+
+<!-- Utensilios -->
+<section class="panel">
+  <h3>Utensilios</h3>
+  <ul class="cols-2">
+    <li>Tarro</li>
+    <li>Bandeja de horno</li>
+    <li>Cazo</li>
+    <li>Horno</li>
+    <li>Batidora</li>
+    <li>Nevera</li>
+  </ul>
+</section>
+
+<!-- Ingredientes -->
+<section class="panel">
+  <h3>Ingredientes</h3>
+
+  <div class="section-subtitle">Para hacer la masa</div>
+  <ul class="cols-2">
+    <li>175 gramos de azúcar granulada de primera</li>
+    <li>300 gramos de harina tamizada</li>
+    <li>17 huevos</li>
+    <li>Raspadura de un limón</li>
+  </ul>
+
+  <div class="section-subtitle">Para hacer el relleno</div>
+  <ul class="cols-2">
+    <li>150 gramos de pasta de chabacano</li>
+    <li>150 gramos de azúcar granulada</li>
+  </ul>
+
+  <div class="section-subtitle">Para hacer el fondant</div>
+  <ul class="cols-2">
+    <li>800 gramos de azúcar granulada</li>
+    <li>60 gotas de limón y agua suficiente</li>
+  </ul>
+
+  <div class="section-subtitle">Para el turrón</div>
+  <ul class="cols-2">
+    <li>10 claras de huevo</li>
+    <li>500 gramos de azúcar</li>
+  </ul>
+</section>
+
+<!-- Preparación -->
+<section class="panel">
+  <h3>Preparación</h3>
+
+  <div class="section-subtitle">Pan del pastel</div>
+  <ol>
+    <li>En una olla agregar 5 yemas, 4 huevos y azúcar. Batir hasta espesar; agregar 2 huevos más.</li>
+    <li>Seguir batiendo e incorporar huevos de dos en dos. Añadir ralladura de limón.</li>
+    <li>Agregar la harina tamizada poco a poco.</li>
+    <li>Engrasar molde y verter mezcla.</li>
+    <li>Hornear 30 minutos, enfriar y cortar.</li>
+  </ol>
+
+  <div class="section-subtitle">Relleno del pastel</div>
+  <ol>
+    <li>Cocer chabacanos con agua.</li>
+    <li>Colar y cocinar hasta textura de mermelada.</li>
+    <li>Enfriar y colocar entre capas.</li>
+  </ol>
+
+  <div class="section-subtitle">Fondant del pastel</div>
+  <ol>
+    <li>Hervir azúcar con agua.</li>
+    <li>Agregar limón hasta punto “bola floja”.</li>
+    <li>Enfriar y batir.</li>
+    <li>Añadir leche y colorante.</li>
+    <li>Cubrir la parte superior.</li>
+  </ol>
+
+  <div class="section-subtitle">Turrón del pastel</div>
+  <ol>
+    <li>Batir claras con azúcar a punto de hebra fuerte.</li>
+    <li>Colocar en las orillas.</li>
+  </ol>
+
+  <div class="section-subtitle">Montar el pastel</div>
+  <ol>
+    <li>Colocar capas del pastel.</li>
+    <li>Agregar relleno.</li>
+    <li>Cubrir con mezcla.</li>
+    <li>Refrigerar antes de servir.</li>
+  </ol>
+
+  <p style="margin-top:10px; opacity:0.7;">
+    *Nota: puedes ajustar el relleno según tu preferencia.
+  </p>
+</section><section class="panel">
+  <h3>Video</h3>
+  <div class="video">
+    <iframe width="100%" height="300"
+    src="https://www.youtube.com/embed/6oR3F4l1R1E"></iframe>
+  </div>
+</section>
+ <h3>Cuestionario</h3>
+
+  <form id="formulario">
+
+  
+    <label>¿Ya habías preparado este pastel?</label><br>
+    <select required>
+      <option value="">Selecciona</option>
+      <option>Sí</option>
+      <option>No</option>
+    </select>
+
+    <br><br>
+
+    <label>¿Qué tan difícil te pareció la receta?</label><br>
+    <input type="radio" name="dificultad" required> Fácil
+    <input type="radio" name="dificultad"> Media
+    <input type="radio" name="dificultad"> Difícil
+
+    <br><br>
+
+    <label>¿Te gustó el resultado?</label><br>
+    <input type="checkbox"> Sí
+    <input type="checkbox"> Más o menos
+    <input type="checkbox"> No
+
+    <br><br>
+
+    <label>Comentario:</label><br>
+    <textarea rows="4"></textarea>
+
+    <hr style="margin:25px 0; border:1px solid var(--border);">
+
+
+    <h4>Suscríbete para recibir recetas</h4>
+
+    <label>Nombre</label>
+    <input type="text" required>
+
+    <br><br>
+
+    <label>Correo electrónico</label>
+    <input type="email" required>
+
+    <br><br>
+
+    <label>¿Qué recetas te gustaría recibir?</label>
+    <textarea rows="3"></textarea>
+
+    <br><br>
+
+    <label>
+      <input type="checkbox" required>
+      Quiero recibir recetas en mi correo
+    </label>
+
+    <br><br>
+
+    <button type="submit">Enviar</button>
+  </form>
+
+  <p id="mensaje" style="margin-top:10px;"></p>
+</section>
+
+<h3>Recetas desde API</h3>
+<div id="resultado-api"></div>
+<section class="panel">
+ 
+<script>
+function cambiarTema(){
+  document.body.classList.toggle("dark");
+}
+
+function guardarFavorito(nombre){
+  let fav=JSON.parse(localStorage.getItem("fav"))||[];
+  fav.push(nombre);
+  localStorage.setItem("fav",JSON.stringify(fav));
+  alert("Guardado ❤️");
+}
+
+function traducir(texto){
+  return texto
+  .replace(/chicken/gi,"pollo")
+  .replace(/beef/gi,"carne")
+  .replace(/egg/gi,"huevo");
+}
+
+async function buscarReceta(valor=null){
+  const q=valor||document.getElementById("busqueda").value;
+  const cont=document.getElementById("resultado-api");
+
+  cont.innerHTML="Buscando...";
+
+  const res=await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${q}`);
+  const data=await res.json();
+
+  if(!data.meals){
+    cont.innerHTML="No hay resultados 😢";
+    return;
+  }
+
+  cont.innerHTML="";
+
+  data.meals.forEach(meal=>{
+
+    let ing="";
+    for(let i=1;i<=20;i++){
+      if(meal[`strIngredient${i}`]){
+        ing+=`<li>${meal[`strIngredient${i}`]}</li>`;
+      }
+    }
+
+    cont.innerHTML+=`
+      <div class="card-api">
+        <h4>${meal.strMeal}</h4>
+        <img src="${meal.strMealThumb}">
+        
+        <button onclick="guardarFavorito('${meal.strMeal}')">
+          ❤️ Guardar
+        </button>
+
+        <h5>Ingredientes:</h5>
+        <ul>${ing}</ul>
+
+        <p>${traducir(meal.strInstructions.substring(0,150))}...</p>
+
+        ${meal.strYoutube ? `
+        <iframe width="100%" height="200"
+        src="https://www.youtube.com/embed/${meal.strYoutube.split("v=")[1]}">
+        </iframe>
+        ` : ""}
       </div>
+    `;
+  });
+}
 
-      <figure class="photo">
-        <!-- Cambia el src por el nombre de tu imagen si la tienes en la carpeta -->
-        <img id="recipe-photo" src="Pastel.png" alt="Foto del Pastel Chabela">
-        <figcaption class="muted">Pastel Chabela</figcaption>
-      </figure>
-    </section>
+document.getElementById("busqueda").addEventListener("keypress",e=>{
+  if(e.key==="Enter") buscarReceta();
+});
 
-    <!-- Utensilios -->
-    <section class="panel" aria-labelledby="utensilios-title">
-      <h3 id="utensilios-title">Utensilios</h3>
-      <ul class="cols-2">
-        <li>Tarro</li>
-        <li>Bandeja de horno</li>
-        <li>Cazo</li>
-        <li>Horno</li>
-        <li>Batidora</li>
-        <li>Nevera</li>
-      </ul>
-    </section>
+buscarReceta("cake");
 
-    <!-- Ingredientes -->
-    <section class="panel" aria-labelledby="ingredientes-title">
-      <h3 id="ingredientes-title">Ingredientes</h3>
+document.getElementById("formulario").addEventListener("submit", function(e){
+  e.preventDefault();
+  document.getElementById("mensaje").innerText = "✅ Gracias por responder 💛";
+});
+</script>
 
-      <div class="section-subtitle">Para hacer la masa</div>
-      <ul class="cols-2">
-        <li>175 gramos de azúcar granulada de primera</li>
-        <li>300 gramos de harina tamizada</li>
-        <li>17 huevos</li>
-        <li>Raspadura de un limón</li>
-      </ul>
-
-      <div class="section-subtitle">Para hacer el relleno</div>
-      <ul class="cols-2">
-        <li>150 gramos de pasta de chabacano</li>
-        <li>150 gramos de azúcar granulada</li>
-      </ul>
-
-      <div class="section-subtitle">Para hacer el fondant</div>
-      <ul class="cols-2">
-        <li>800 gramos de azúcar granulada</li>
-        <li>60 gotas de limón y el agua suficiente para remojar el azúcar</li>
-      </ul>
-
-      <div class="section-subtitle">Para el turrón</div>
-      <ul class="cols-2">
-        <li>10 claras de huevos</li>
-        <li>500 gramos de azúcar</li>
-      </ul>
-    </section>
-
-    <!-- Preparación -->
-    <section class="panel" aria-labelledby="preparacion-title">
-      <h3 id="preparacion-title">Preparación</h3>
-
-      <div class="section-subtitle">Pan del pastel</div>
-      <ol>
-        <li>En una olla agregar 5 yemas de huevo, 4 huevos enteros y azúcar. Batir hasta tener una masa espesa; agregar 2 huevos enteros más.</li>
-        <li>Seguir batiendo e ir agregando huevos de dos en dos hasta terminar. Al agregar los dos últimos, añadir la ralladura de limón.</li>
-        <li>Cuando la masa esté espesa, incorporar la harina tamizada (tres veces) poco a poco y mezclar.</li>
-        <li>Engrasar un molde con mantequilla y espolvorear con harina. Verter la mezcla.</li>
-        <li>Hornear por 30 minutos, dejar enfriar y partir el pan a la mitad en forma horizontal.</li>
-      </ol>
-
-      <div class="section-subtitle">Relleno del pastel</div>
-      <ol>
-        <li>En una olla agregar los chabacanos y un poco de agua y llevar al fuego.</li>
-        <li>Cuando hiervan, colar; llevar la pasta resultante al fuego sin dejar de mover hasta consistencia de mermelada.</li>
-        <li>Retirar, enfriar y colocar en medio de los panes del pastel.</li>
-      </ol>
-
-      <div class="section-subtitle">Fondant del pastel</div>
-      <ol>
-        <li>En una olla poner azúcar y agua al fuego, moviendo siempre con pala o cuchara de madera. Dejar hervir.</li>
-        <li>Colar y pasar a otra olla al fuego; agregar el limón hasta que la mezcla pueda convertirse en “bola floja”.</li>
-        <li>Limpiar la olla con un trapito húmedo durante el proceso, vaciar en una olla húmeda, rociar por encima y dejar enfriar.</li>
-        <li>Batir con espátula hasta que se empanice. Para aplicar: añadir una cucharada de leche y regresar al fuego hasta disolverse; agregar carmín.</li>
-        <li>Cubrir solo la parte superior del pastel con el fondant.</li>
-      </ol>
-
-      <div class="section-subtitle">Turrón del pastel</div>
-      <ol>
-        <li>Batir las claras de huevo y el azúcar a punto de hebra fuerte (almíbar a ~110&nbsp;°C).</li>
-        <li>Colocar el turrón en las orillas del pastel.</li>
-      </ol>
-
-      <div class="section-subtitle">Montar el pastel</div>
-      <ol>
-        <li>Cuando los panes estén fríos, voltéalos sobre un plato.</li>
-        <li>Coloca un pan en el platón con el lado de arriba hacia abajo; unta un tercio del chocolate*.</li>
-        <li>Coloca el segundo pan (lado de arriba hacia arriba) y vierte el resto del chocolate por encima, dejando que escurra por los lados y ayudándote con una espátula.</li>
-        <li>Gira el platón mientras cubres. Puedes refrigerar 1 hora antes de servir.</li>
-      </ol>
-      <p class="muted" style="margin-top:6px"><em>*Nota: el documento menciona “chocolate” en el montaje, aunque el relleno descrito es de chabacano y fondant. Ajusta según tu preferencia.</em></p>
-    </section>
-
-    <!-- Sugerencias -->
-    <section class="panel" aria-labelledby="sugerencias-title">
-      <h3 id="sugerencias-title">Sugerencias</h3>
-      <ul>
-        <li>Lee la receta completamente antes de empezar.</li>
-        <li>Ten listos todos los ingredientes (la mantequilla del pan sácala del refrigerador una hora antes; la del glaseado puede estar fría, en cubitos).</li>
-        <li>Puedes hacer los panes un día antes y guardarlos en el refri cubiertos con plástico (fuera del molde).</li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="page-footer">
-    <small>© <span id="year"></span> Recetas para el alma</small>
-  </footer>
-
-  <script>
-    // Rellena el año automáticamente
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>
-``

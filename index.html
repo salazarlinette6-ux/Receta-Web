@@ -1,325 +1,502 @@
-<!doctype html>
+<!doctype html> 
 <html lang="es">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
 <title>Pastel Chabela – Recetas para el alma</title>
 
 <style>
-
 :root{
---bg:#fff;
---ink:#222;
---muted:#6b7280;
---brand:#b76ad6;
---accent:#f3e8ff;
---card:#fafafa;
---border:#e5e7eb;
---radius:14px;
---shadow:0 10px 25px rgba(0,0,0,.06);
+  /* MODO CLARO */
+  --bg:#fffaf5;
+  --ink:#3e2c23;
+  --brand:#9a3412;
+  --accent:#f59e0b;
+  --card:#ffffff;
+  --border:#f1e5d9;
+  --shadow:0 10px 25px rgba(0,0,0,0.08);
 }
 
-
-.dark-theme{
---bg:#1e1e1e;
---ink:#f5f5f5;
---card:#2a2a2a;
---border:#444;
+.dark{
+  /* MODO OSCURO */
+  --bg:#0f0f0f;
+  --ink:#ffffff;
+  --brand:#f59e0b;
+  --accent:#fbbf24;
+  --card:#1c1c1c;
+  --border:#2a2a2a;
+  --shadow:0 10px 30px rgba(0,0,0,0.5);
 }
 
-*{box-sizing:border-box;}
-
+/* BASE */
 body{
-margin:0;
-font-family:system-ui;
-color:var(--ink);
-background:var(--bg);
-line-height:1.6;
+  margin:0;
+  font-family:'Segoe UI', Arial, sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  transition:0.4s;
 }
 
-.page-header,.page-footer{
-text-align:center;
-padding:20px 16px;
+/* HERO */
+header{
+  height:70vh;
+  background:url("https://images.unsplash.com/photo-1600891964599-f61ba0e24092") center/cover;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
 }
 
-.brand{
-margin:0;
-font-weight:800;
-color:#7b2cbf;
+header::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.65);
+  transition:0.4s;
+  z-index:1;
 }
 
-.theme-btn{
-margin-top:10px;
-padding:8px 14px;
-border:none;
-border-radius:8px;
-background:#7b2cbf;
-color:white;
-cursor:pointer;
+/* overlay claro */
+body:not(.dark) header::before{
+  background:rgba(255,255,255,0.5);
 }
 
+/* contenido visible */
+header h1, header button{
+  position:relative;
+  z-index:2;
+}
+
+header h1{
+  font-size:3rem;
+  color:white;
+}
+
+/* texto oscuro en modo claro */
+body:not(.dark) header h1{
+  color:#3e2c23;
+}
+
+/* BOTONES */
+button{
+  background:var(--brand);
+  color:var(--bg);
+  border:none;
+  padding:12px 18px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  background:var(--accent);
+}
+
+/* INPUT */
+input{
+  padding:12px;
+  width:260px;
+  border-radius:30px;
+  border:none;
+  outline:none;
+}
+
+/* CONTENEDOR */
 .container{
-width:min(1100px,92vw);
-margin:auto;
-background:var(--card);
-border:1px solid var(--border);
-border-radius:var(--radius);
-box-shadow:var(--shadow);
-padding:25px;
+  max-width:1100px;
+  margin:auto;
+  padding:30px 20px;
 }
 
-.panel{
-margin-top:20px;
-background:#fff;
-border:1px solid var(--border);
-border-radius:12px;
-padding:18px;
+/* TARJETAS */
+.panel,
+.card-api,
+.meta-item{
+  background:var(--card);
+  color:var(--ink);
+  border-radius:20px;
+  padding:20px;
+  margin-top:20px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
 }
 
-.panel h3{
-margin:0 0 12px;
-border-left:6px solid var(--brand);
-padding-left:10px;
+/* TITULOS */
+h2,h3{
+  color:var(--accent);
 }
 
+/* HEADER RECETA */
+.recipe-header{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+}
+
+.recipe-header img{
+  width:100%;
+  border-radius:20px;
+}
+
+/* META */
+.meta{
+  display:flex;
+  gap:15px;
+  margin-top:15px;
+}
+
+.meta-item{
+  text-align:center;
+}
+
+/* GRID API */
+#resultado-api{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+/* CARDS API */
+.card-api{
+  transition:0.3s;
+}
+
+.card-api:hover{
+  transform:translateY(-8px);
+}
+
+.card-api img{
+  width:100%;
+  border-radius:12px;
+}
+
+/* VIDEO */
+.video{
+  margin-top:15px;
+  border-radius:15px;
+  overflow:hidden;
+}
+
+/* LISTAS */
+ul{
+  padding-left:20px;
+}
+
+.section-subtitle{
+  margin-top:15px;
+  font-weight:bold;
+  color:var(--accent);
+}
 .cols-2{
-columns:2;
-}
-
-@media(max-width:860px){
-.cols-2{columns:1;}
-}
-
-figure.photo img{
-width:100%;
-max-width:360px;
-border-radius:12px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:10px;
 }
 
 
-form input, form textarea{
-width:100%;
-padding:10px;
-margin-top:5px;
-margin-bottom:12px;
-border-radius:6px;
-border:1px solid #ccc;
+
+form label{
+  font-weight:bold;
 }
 
-form button{
-background:#7b2cbf;
-color:white;
-padding:10px 18px;
-border:none;
-border-radius:8px;
-cursor:pointer;
+select, textarea{
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  margin-top:5px;
 }
 
-.mensaje{
-margin-top:10px;
-color:var(--brand);
-font-weight:bold;
-}
+
 
 </style>
+
+
+
 </head>
 
 <body>
 
-<header class="page-header">
-<h1 class="brand">Recetas para el alma</h1>
-
-<button id="themeBtn" class="theme-btn">
-Cambiar tema
-</button>
-
+<header>
+  <div>
+    <h1>Recetas para el alma</h1>
+    <button onclick="cambiarTema()">🌙 Cambiar tema</button>
+  </div>
 </header>
+
+<!-- BUSCADOR -->
+<div style="text-align:center; margin-top:20px;">
+  <input id="busqueda" placeholder="Buscar receta...">
+  <button onclick="buscarReceta()">Buscar</button>
+</div>
 
 <main class="container">
 
-<section>
+<section class="recipe-header">
+  <div>
+    <h2>Pastel Chabela</h2>
+    <p>
+      Delicioso y medianamente elaborado, este pastel es el ideal para calmar la tristeza intensa del corazón en cada bocado.
+    </p>
 
-<h2>Pastel Chabela</h2>
+    <div class="meta">
+      <div class="meta-item">⏱ 25 min</div>
+      <div class="meta-item">🔥 30 min</div>
+      <div class="meta-item">🍽 15</div>
+    </div>
+  </div>
 
-<p>
-Delicioso y medianamente elaborado, este pastel es ideal para calmar la tristeza intensa del corazón en cada bocado.
-</p>
-
-<figure class="photo">
-<img src="Pastel.png" alt="Pastel Chabela">
-</figure>
-
+  <img src="Pastel.png">
 </section>
 
-
+<!-- Utensilios -->
 <section class="panel">
-
-
-
-<h3>Utensilios</h3>
-<ul class="cols-2">
-<li>Tarro</li>
-<li>Bandeja de horno</li>
-<li>Cazo</li>
-<li>Horno</li>
-<li>Batidora</li>
-<li>Nevera</li>
-</ul>
-
+  <h3>Utensilios</h3>
+  <ul class="cols-2">
+    <li>Tarro</li>
+    <li>Bandeja de horno</li>
+    <li>Cazo</li>
+    <li>Horno</li>
+    <li>Batidora</li>
+    <li>Nevera</li>
+  </ul>
 </section>
 
-
+<!-- Ingredientes -->
 <section class="panel">
+  <h3>Ingredientes</h3>
 
-<h3>Ingredientes</h3>
+  <div class="section-subtitle">Para hacer la masa</div>
+  <ul class="cols-2">
+    <li>175 gramos de azúcar granulada de primera</li>
+    <li>300 gramos de harina tamizada</li>
+    <li>17 huevos</li>
+    <li>Raspadura de un limón</li>
+  </ul>
 
-<ul class="cols-2">
-<li>175 g azúcar</li>
-<li>300 g harina</li>
-<li>17 huevos</li>
-<li>Ralladura de limón</li>
-<li>150 g pasta de chabacano</li>
-<li>150 g azúcar</li>
-<li>800 g azúcar para fondant</li>
-<li>10 claras de huevo</li>
-</ul>
+  <div class="section-subtitle">Para hacer el relleno</div>
+  <ul class="cols-2">
+    <li>150 gramos de pasta de chabacano</li>
+    <li>150 gramos de azúcar granulada</li>
+  </ul>
 
+  <div class="section-subtitle">Para hacer el fondant</div>
+  <ul class="cols-2">
+    <li>800 gramos de azúcar granulada</li>
+    <li>60 gotas de limón y agua suficiente</li>
+  </ul>
+
+  <div class="section-subtitle">Para el turrón</div>
+  <ul class="cols-2">
+    <li>10 claras de huevo</li>
+    <li>500 gramos de azúcar</li>
+  </ul>
 </section>
 
-
+<!-- Preparación -->
 <section class="panel">
+  <h3>Preparación</h3>
 
-<h3>Preparación</h3>
+  <div class="section-subtitle">Pan del pastel</div>
+  <ol>
+    <li>En una olla agregar 5 yemas, 4 huevos y azúcar. Batir hasta espesar; agregar 2 huevos más.</li>
+    <li>Seguir batiendo e incorporar huevos de dos en dos. Añadir ralladura de limón.</li>
+    <li>Agregar la harina tamizada poco a poco.</li>
+    <li>Engrasar molde y verter mezcla.</li>
+    <li>Hornear 30 minutos, enfriar y cortar.</li>
+  </ol>
 
-<ol>
-<li>Batir huevos y azúcar.</li>
-<li>Agregar harina poco a poco.</li>
-<li>Hornear 30 minutos.</li>
-<li>Preparar relleno de chabacano.</li>
-<li>Colocar fondant y turrón.</li>
-</ol>
+  <div class="section-subtitle">Relleno del pastel</div>
+  <ol>
+    <li>Cocer chabacanos con agua.</li>
+    <li>Colar y cocinar hasta textura de mermelada.</li>
+    <li>Enfriar y colocar entre capas.</li>
+  </ol>
 
+  <div class="section-subtitle">Fondant del pastel</div>
+  <ol>
+    <li>Hervir azúcar con agua.</li>
+    <li>Agregar limón hasta punto “bola floja”.</li>
+    <li>Enfriar y batir.</li>
+    <li>Añadir leche y colorante.</li>
+    <li>Cubrir la parte superior.</li>
+  </ol>
+
+  <div class="section-subtitle">Turrón del pastel</div>
+  <ol>
+    <li>Batir claras con azúcar a punto de hebra fuerte.</li>
+    <li>Colocar en las orillas.</li>
+  </ol>
+
+  <div class="section-subtitle">Montar el pastel</div>
+  <ol>
+    <li>Colocar capas del pastel.</li>
+    <li>Agregar relleno.</li>
+    <li>Cubrir con mezcla.</li>
+    <li>Refrigerar antes de servir.</li>
+  </ol>
+
+  <p style="margin-top:10px; opacity:0.7;">
+    *Nota: puedes ajustar el relleno según tu preferencia.
+  </p>
+</section><section class="panel">
+  <h3>Video</h3>
+  <div class="video">
+    <iframe width="100%" height="300"
+    src="https://www.youtube.com/embed/6oR3F4l1R1E"></iframe>
+  </div>
+</section>
+ <h3>Cuestionario</h3>
+
+  <form id="formulario">
+
+  
+    <label>¿Ya habías preparado este pastel?</label><br>
+    <select required>
+      <option value="">Selecciona</option>
+      <option>Sí</option>
+      <option>No</option>
+    </select>
+
+    <br><br>
+
+    <label>¿Qué tan difícil te pareció la receta?</label><br>
+    <input type="radio" name="dificultad" required> Fácil
+    <input type="radio" name="dificultad"> Media
+    <input type="radio" name="dificultad"> Difícil
+
+    <br><br>
+
+    <label>¿Te gustó el resultado?</label><br>
+    <input type="checkbox"> Sí
+    <input type="checkbox"> Más o menos
+    <input type="checkbox"> No
+
+    <br><br>
+
+    <label>Comentario:</label><br>
+    <textarea rows="4"></textarea>
+
+    <hr style="margin:25px 0; border:1px solid var(--border);">
+
+
+    <h4>Suscríbete para recibir recetas</h4>
+
+    <label>Nombre</label>
+    <input type="text" required>
+
+    <br><br>
+
+    <label>Correo electrónico</label>
+    <input type="email" required>
+
+    <br><br>
+
+    <label>¿Qué recetas te gustaría recibir?</label>
+    <textarea rows="3"></textarea>
+
+    <br><br>
+
+    <label>
+      <input type="checkbox" required>
+      Quiero recibir recetas en mi correo
+    </label>
+
+    <br><br>
+
+    <button type="submit">Enviar</button>
+  </form>
+
+  <p id="mensaje" style="margin-top:10px;"></p>
 </section>
 
-
+<h3>Recetas desde API</h3>
+<div id="resultado-api"></div>
 <section class="panel">
-
-<h3>Sugerencias</h3>
-
-<ul>
-<li>Lee toda la receta antes de empezar.</li>
-<li>Ten todos los ingredientes listos.</li>
-<li>Puedes preparar el pan un día antes.</li>
-</ul>
-
-</section>
-
-
-
-<section class="panel">
-
-<h3>Video de preparación del pastel</h3>
-
-<div style="display:flex; justify-content:center;">
-
-<iframe
-width="560"
-height="315"
-src="https://www.youtube.com/embed/9iOzn_QoRwE"
-title="Video receta de pastel"
-frameborder="0"
-allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-allowfullscreen>
-</iframe>
-
-</div>
-
-</section>
-
-<h3>Suscríbete para recibir recetas</h3>
-
-<form id="formRecetas">
-
-<label>Nombre</label>
-<input type="text" id="nombre" required>
-
-<label>Correo electrónico</label>
-<input type="email" id="correo" required>
-
-<label>¿Qué recetas te gustaría recibir?</label>
-<textarea id="comentario"></textarea>
-
-<label>
-<input type="checkbox" id="suscripcion">
-Quiero recibir recetas en mi correo
-</label>
-
-<br><br>
-
-<button type="submit">
-Enviar
-</button>
-
-</form>
-
-<p id="mensajeFormulario" class="mensaje"></p>
-
-</section>
-
-</main>
-
-
-<footer class="page-footer">
-© <span id="year"></span> Recetas para el alma
-</footer>
-
-
+ 
 <script>
-
-
-document.getElementById("year").textContent =
-new Date().getFullYear();
-
-
-const btnTema = document.getElementById("themeBtn");
-
-btnTema.addEventListener("click",function(){
-
-document.body.classList.toggle("dark-theme");
-
-});
-
-
-
-const form = document.getElementById("formRecetas");
-
-form.addEventListener("submit",function(e){
-
-e.preventDefault();
-
-let nombre = document.getElementById("nombre").value;
-let correo = document.getElementById("correo").value;
-let suscripcion = document.getElementById("suscripcion").checked;
-
-let mensaje = document.getElementById("mensajeFormulario");
-
-if(suscripcion){
-
-mensaje.textContent =
-"Gracias "+nombre+
-". Te enviaremos nuevas recetas a "+correo;
-
-}else{
-
-mensaje.textContent =
-"Gracias "+nombre+" por compartir tus preferencias.";
-
+function cambiarTema(){
+  document.body.classList.toggle("dark");
 }
 
-form.reset();
+function guardarFavorito(nombre){
+  let fav=JSON.parse(localStorage.getItem("fav"))||[];
+  fav.push(nombre);
+  localStorage.setItem("fav",JSON.stringify(fav));
+  alert("Guardado ❤️");
+}
 
+function traducir(texto){
+  return texto
+  .replace(/chicken/gi,"pollo")
+  .replace(/beef/gi,"carne")
+  .replace(/egg/gi,"huevo");
+}
+
+async function buscarReceta(valor=null){
+  const q=valor||document.getElementById("busqueda").value;
+  const cont=document.getElementById("resultado-api");
+
+  cont.innerHTML="Buscando...";
+
+  const res=await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${q}`);
+  const data=await res.json();
+
+  if(!data.meals){
+    cont.innerHTML="No hay resultados 😢";
+    return;
+  }
+
+  cont.innerHTML="";
+
+  data.meals.forEach(meal=>{
+
+    let ing="";
+    for(let i=1;i<=20;i++){
+      if(meal[`strIngredient${i}`]){
+        ing+=`<li>${meal[`strIngredient${i}`]}</li>`;
+      }
+    }
+
+    cont.innerHTML+=`
+      <div class="card-api">
+        <h4>${meal.strMeal}</h4>
+        <img src="${meal.strMealThumb}">
+        
+        <button onclick="guardarFavorito('${meal.strMeal}')">
+          ❤️ Guardar
+        </button>
+
+        <h5>Ingredientes:</h5>
+        <ul>${ing}</ul>
+
+        <p>${traducir(meal.strInstructions.substring(0,150))}...</p>
+
+        ${meal.strYoutube ? `
+        <iframe width="100%" height="200"
+        src="https://www.youtube.com/embed/${meal.strYoutube.split("v=")[1]}">
+        </iframe>
+        ` : ""}
+      </div>
+    `;
+  });
+}
+
+document.getElementById("busqueda").addEventListener("keypress",e=>{
+  if(e.key==="Enter") buscarReceta();
 });
 
+buscarReceta("cake");
+
+document.getElementById("formulario").addEventListener("submit", function(e){
+  e.preventDefault();
+  document.getElementById("mensaje").innerText = "✅ Gracias por responder 💛";
+});
 </script>
 
 </body>
